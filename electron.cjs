@@ -16,6 +16,7 @@ const {
   isDev,
   forceWindowed,
 } = require("./src_backend/utils.cjs");
+const { startVpad, stopVpad } = require("./src_backend/vpad_manager.cjs");
 const { createWindow } = require("./src_backend/window_manager.cjs");
 
 app.setPath("userData", path.join(app.getPath("cache"), "lutris-gamepad-ui.d"));
@@ -37,6 +38,8 @@ app.on("second-instance", () => {
     mainWindow.show();
   }
 });
+
+app.on("will-quit", () => stopVpad());
 
 app.on("window-all-closed", () => {
   if (getAppConfig().keepGamesRunningOnQuit) {
@@ -104,6 +107,7 @@ app
     try {
       registerIpcHandlers();
       startFirstAccountSync();
+      startVpad().catch((error) => logError("vpad start failed", error));
       createWindow(() => {
         logInfo("Main window closed!");
         if (!getAppConfig().keepGamesRunningOnQuit) {

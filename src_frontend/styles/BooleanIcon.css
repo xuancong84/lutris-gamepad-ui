@@ -7,6 +7,7 @@
 }
 
 .checkmark-wrapper > .checkmark {
+  font-size: 1rem; /* keep the circle at its original size */
   position: relative;
   width: 2em;
   height: 2em;

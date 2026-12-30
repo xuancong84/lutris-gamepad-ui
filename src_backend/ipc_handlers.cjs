@@ -31,6 +31,7 @@ const {
   syncLutrisAccount,
 } = require("./lutris_wrapper.cjs");
 const { rebootPc, powerOffPc, suspendPc } = require("./power_utils.cjs");
+const { vpadCall, startLive, stopLive } = require("./vpad_manager.cjs");
 const { serializeGamepads } = require("./sdl_gamepad_serialize.cjs");
 const { mapSdlGamepadsToWebApi, pollGamepads } = require("./sdl_manager.cjs");
 const { getMainWindow } = require("./state.cjs");
@@ -68,6 +69,17 @@ const ipcOnWithError = (channel, listener) => {
 };
 
 function registerIpcHandlers() {
+  ipcHandleWithError("vpad-call", async (_event, path, body) => {
+    if (typeof path !== "string") throw new TypeError("Invalid vpad path");
+    return await vpadCall(path, body === null ? undefined : body);
+  });
+
+  ipcOnWithError("vpad-live-start", async (_event, scope) => {
+    startLive(typeof scope === "string" ? scope : null);
+  });
+
+  ipcOnWithError("vpad-live-stop", async () => stopLive());
+
   ipcHandleWithError("get-games", async () => {
     return await getGames();
   });

@@ -35,6 +35,14 @@ module.exports = {
     "electron_preload.cjs",
     "src_backend/resources/gamecontrollerdb.txt",
   ],
+  // bundled gamepad helper (see vpad/README.md); copied out of the read-only AppImage mount at run time
+  extraResources: [
+    {
+      from: "vpad",
+      to: "vpad",
+      filter: ["vpad.py", "requirements.txt", "web/**/*"],
+    },
+  ],
   directories: { output: "release" },
   linux: {
     target: "AppImage",

@@ -26,8 +26,10 @@
   border-radius: 0.5rem;
   border: 0.0625rem solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 0.5rem 0.9375rem rgba(0, 0, 0, 0.6);
-  max-width: 90vw;
-  max-height: 90vh;
+  max-width: 96vw;
+  max-height: 94vh;
+  font-size: 2rem; /* menus and popups: text inherits this */
+  line-height: 1.2rem; /* unchanged absolute line height */
   display: flex;
   flex-direction: column;
 }

@@ -15,6 +15,7 @@ import * as api from "../utils/ipc";
 import About from "./About";
 import ConfirmationDialog from "./ConfirmationDialog";
 import DisplaySettings from "./DisplaySettings";
+import GamepadSettings from "./GamepadSettings";
 import LegendaContainer from "./LegendaContainer";
 import LutrisAddGameFlow from "./LutrisAddGameFlow";
 import LutrisSettingsFlow from "./LutrisSettingsFlow";
@@ -44,7 +45,11 @@ export const SystemMenuFocusId = "SystemMenu";
 
 const SystemMenu = () => {
   const { t } = useTranslation();
-  const { isSystemMenuOpen: isOpen, setSystemMenuOpen: setIsOpen } = useUI();
+  const {
+    isSystemMenuOpen: isOpen,
+    setSystemMenuOpen: setIsOpen,
+    focusedGame,
+  } = useUI();
   const [focusedItem, setFocusedItem] = useState(null);
   const { showModal } = useModalActions();
   const { showToast } = useToastActions();
@@ -63,6 +68,13 @@ const SystemMenu = () => {
     showModal((hideThisModal) => <VolumeControl onClose={hideThisModal} />);
     setIsOpen(false);
   }, [showModal, setIsOpen]);
+
+  const openGamepadSettingsModal = useCallback(() => {
+    showModal((hideThisModal) => (
+      <GamepadSettings onClose={hideThisModal} initialGame={focusedGame} />
+    ));
+    setIsOpen(false);
+  }, [showModal, setIsOpen, focusedGame]);
 
   const openDisplaySettingsModal = useCallback(() => {
     showModal((hideThisModal) => <DisplaySettings onClose={hideThisModal} />);
@@ -151,6 +163,11 @@ const SystemMenu = () => {
           disabled: staticSettings.DISABLE_SYNC_ACCOUNT,
         },
         {
+          label: t("Gamepad Settings"),
+          action: openGamepadSettingsModal,
+          disabled: staticSettings.DISABLE_GAMEPAD_SETTINGS,
+        },
+        {
           label: t("Audio Settings"),
           action: openAudioSettingsModal,
           disabled: staticSettings.DISABLE_AUDIO_SETTINGS,
@@ -215,6 +232,7 @@ const SystemMenu = () => {
       openLutrisSettingsModal,
       staticSettings.DISABLE_LUTRIS_SETTINGS,
       staticSettings.DISABLE_SYNC_ACCOUNT,
+      staticSettings.DISABLE_GAMEPAD_SETTINGS,
       staticSettings.DISABLE_AUDIO_SETTINGS,
       staticSettings.DISABLE_DISPLAY_SETTINGS,
       staticSettings.DISABLE_OPEN_LUTRIS,
@@ -224,6 +242,7 @@ const SystemMenu = () => {
       staticSettings.DISABLE_SUSPEND_SYSTEM,
       openLutrisAddGameModal,
       syncLutrisAccountAction,
+      openGamepadSettingsModal,
       openAudioSettingsModal,
       openDisplaySettingsModal,
       settings.doubleConfirmPowerManagement,

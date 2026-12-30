@@ -28,6 +28,7 @@ A simple, TV-friendly, gamepad-navigable frontend for the [Lutris](https://lutri
   - **ddcutil** (optional, for external monitor brightness control).
   - **SDL3** (optional, for LUTRIS_GAMEPAD_UI_ENABLE_SDL_INPUT).
   - **X11** (optional, for Gamescope focus management).
+  - **python3** + **python3-evdev** and passwordless `sudo` (optional, only for *Gamepad Settings*; the gamepad helper `vpad` is built in, nothing else to install).
 
 ## Installation
 
@@ -57,7 +58,14 @@ Arch Linux users (and users of Arch-based distributions) can install [`lutris-ga
 - **Integrated System Controls:** Access a comprehensive system menu to manage your device:
   - **Audio Settings:** Manage volume and switch between output devices.
   - **Display Settings:** Control **Brightness** and toggle **Night Light** (supports GNOME, KDE, and external monitors via `ddcutil`).
+  - **Gamepad Settings:** Re-layout, re-map and re-label your pads (Xbox 360 / One, PS4 / PS5, Switch or custom) from inside the UI, with no browser. Each of layout, button mapping and advertise-as has a global default and an optional per-game version (see below).
   - **Power Options:** Reboot or shutdown the system directly from the UI.
+
+- **Gamepad Settings (built in):** The power menu entry "Gamepad Settings" starts the bundled helper `vpad/vpad.py` (included in this repo and the AppImage, no separate vpad install) as root (`sudo -n python3 vpad.py --no-browser --parent <pid>`) and it exits with the app. Since the AppImage mount is unreadable by root, the files are first copied to `~/.local/share/lutris-gamepad-ui/vpad/`. It needs `python3`, `python3-evdev` and passwordless `sudo`; without them the rest of the app works and the entry reports that the helper is not running (set `LUTRIS_GAMEPAD_UI_DISABLE_GAMEPAD_SETTINGS=1` to hide it, or `LUTRIS_GAMEPAD_UI_VPAD_BIN=/path/to/vpad` to use a different vpad build instead of the bundled one).
+  - Pick "Settings for" **All games (default global)** to edit the global defaults. Pick a game to give it its own layout / mapping / advertise-as: tick "The game uses its own …" above the setting to enable (and edit) it; unticked, the game uses the global value and the setting is greyed out. Earlier edits are kept when you untick. "Exclude layout" makes the game see the raw pad.
+  - **Pad layout:** learn which physical control is which Xbox control; click a control box to disable / enable it (double-click = learn), or hold one pad button for 2 s. Pressing a disabled control lights its box red.
+  - **Button mapping:** drag one control onto another (or hold a control and press another, then press the target) to swap; click to disable.
+  - **Pad-only navigation:** hold a button and push a stick = next / previous, two buttons together = Enter, hold a button and press another = pick / re-learn it. Keyboard and mouse work as usual.
 
 - **Customization & Localization:**
   - **Multi-language Support:** Currently available in English, Italian, Persian, Swedish and German.
@@ -191,6 +199,8 @@ You can customize the application's behavior using the following environment var
 | `LUTRIS_GAMEPAD_UI_DISABLE_BUG_REPORT`       | Hide the "Generate Bug Report" option from the system menu.          |
 | `LUTRIS_GAMEPAD_UI_DISABLE_SUSPEND_SYSTEM`   | Hide the "Suspend System" option from the system menu.               |
 | `LUTRIS_GAMEPAD_UI_DISABLE_SYNC_ACCOUNT`     | Hide the "Sync Lutris Account" option from the system menu.          |
+| `LUTRIS_GAMEPAD_UI_DISABLE_GAMEPAD_SETTINGS` | Hide the "Gamepad Settings" option from the system menu.             |
+| `LUTRIS_GAMEPAD_UI_VPAD_BIN`                 | Optional: use another vpad executable instead of the bundled one.    |
 
 ## License
 

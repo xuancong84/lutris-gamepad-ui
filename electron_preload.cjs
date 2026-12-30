@@ -9,6 +9,7 @@ const ALLOWED_RECEIVE_CHANNELS = new Set([
   "show-toast",
   "update-available",
   "app-config-changed",
+  "vpad-live",
 ]);
 
 contextBridge.exposeInMainWorld("electronAPI", {
@@ -51,6 +52,11 @@ contextBridge.exposeInMainWorld("electronAPI", {
   toggleWindowShow: () => ipcRenderer.send("toggle-window-show"),
   openExternalLink: (url) => ipcRenderer.send("open-external-link", url),
   suspendPC: () => ipcRenderer.send("suspend-pc"),
+
+  // Gamepad settings (vpad)
+  vpadCall: (path, body) => ipcRenderer.invoke("vpad-call", path, body ?? null),
+  vpadLiveStart: (scope) => ipcRenderer.send("vpad-live-start", scope ?? null),
+  vpadLiveStop: () => ipcRenderer.send("vpad-live-stop"),
 
   // Config
   getAppConfig: () => ipcRenderer.invoke("get-app-config"),

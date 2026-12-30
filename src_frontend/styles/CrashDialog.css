@@ -29,6 +29,7 @@
   margin: 0;
   white-space: pre-wrap;
   word-wrap: break-word;
-  font-size: 0.9rem;
+  font-size: 1.8rem;
   color: var(--text-secondary);
+  line-height: 1.08rem;
 }

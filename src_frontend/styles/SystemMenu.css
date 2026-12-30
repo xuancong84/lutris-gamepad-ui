@@ -48,13 +48,16 @@
   border-radius: 0.5rem;
   border: 0.0625rem solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.5);
-  min-width: 12.5rem;
+  min-width: 25rem;
+  font-size: 2rem;
+  line-height: 1.2rem; /* unchanged absolute line height */
   padding-top: 0.5rem;
   animation: fadeInMenu 0.2s ease-out;
   max-height: calc(100vh - 5.3125rem);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  line-height: 1.2rem;
 }
 
 .system-menu-overlay .legenda-content {
@@ -83,15 +86,29 @@
   padding: 0.75rem 1.25rem;
   color: var(--text-secondary);
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 2rem;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
   white-space: nowrap;
+  line-height: 1.2rem;
 }
 
 .system-menu-item:hover,
 .system-menu-item.focused {
   background-color: var(--accent-color);
   color: var(--text-primary);
+}
+
+/* The power button (and its dropdown) stays clickable when the mouse rests: main.css disables pointer events
+   on everything 0.5 s after the mouse stops, which turned the hand cursor into an arrow and swallowed clicks. */
+.App:not(.mouse-active) .system-menu-container,
+.App:not(.mouse-active) .system-menu-container * {
+  pointer-events: auto;
+}
+
+.App:not(.mouse-active) .system-menu-toggle,
+.App:not(.mouse-active) .system-menu-item,
+.App:not(.mouse-active) .system-menu-container .focusable-row {
+  cursor: pointer !important;
 }

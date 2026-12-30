@@ -6,6 +6,14 @@ export const closeGame = (game) => globalThis.electronAPI.closeGame(game.id);
 export const openLutris = () => globalThis.electronAPI.openLutris();
 export const toggleGamePause = () => globalThis.electronAPI.toggleGamePause();
 
+export const vpadCall = (path, body) =>
+  globalThis.electronAPI.vpadCall(path, body);
+export const vpadLiveStart = (scope) =>
+  globalThis.electronAPI.vpadLiveStart(scope);
+export const vpadLiveStop = () => globalThis.electronAPI.vpadLiveStop();
+export const onVpadLive = (callback) =>
+  globalThis.electronAPI.createListener("vpad-live", callback);
+
 export const rebootPC = () => globalThis.electronAPI.rebootPC();
 export const powerOffPC = () => globalThis.electronAPI.powerOffPC();
 export const suspendPC = () => globalThis.electronAPI.suspendPC();

@@ -56,6 +56,14 @@ const LibraryContainer = () => {
   }, [runningGame]);
 
   const [focusedGame, setFocusedGame] = useState(null);
+  const { setFocusedGame: publishFocusedGame } = useUI();
+  const handleFocusedGameChange = useCallback(
+    (game) => {
+      setFocusedGame(game);
+      if (game?.id !== undefined) publishFocusedGame(game);
+    },
+    [publishFocusedGame],
+  );
 
   const showSearchModalCallback = useCallback(() => {
     showModal((hideThisModal) => (
@@ -318,7 +326,7 @@ const LibraryContainer = () => {
         renderHeader={renderHeader}
         renderEmpty={renderEmpty}
         onAction={handleAction}
-        onFocusChange={setFocusedGame}
+        onFocusChange={handleFocusedGameChange}
         focusId={LibraryContainerFocusID}
         isActive={!runningGame && !isModalOpen}
         scrollParentRef={scrollParentReference}

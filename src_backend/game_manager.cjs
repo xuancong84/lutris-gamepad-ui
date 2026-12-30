@@ -2,6 +2,7 @@ const { spawn } = require("node:child_process");
 const { readFileSync } = require("node:fs");
 
 const { getAppConfig } = require("./config_manager.cjs");
+const { setGameContext } = require("./vpad_manager.cjs");
 const { getLutrisGames, syncLutrisAccount } = require("./lutris_wrapper.cjs");
 const {
   getMainWindow,
@@ -199,8 +200,10 @@ function toggleGamePause(options) {
   }
 }
 
+let launchPending = false;
+
 function launchGame(gameId) {
-  if (getRunningGameProcess()) {
+  if (getRunningGameProcess() || launchPending) {
     throw new Error("A game is already running.");
   }
 
@@ -209,6 +212,21 @@ function launchGame(gameId) {
     return;
   }
 
+  // switch vpad to this game's layout/mapping/identity before the game starts (games probe pads at startup)
+  launchPending = true;
+  (async () => {
+    try {
+      await setGameContext(gameId);
+    } catch (error) {
+      logError("vpad context switch failed", error);
+    } finally {
+      launchPending = false;
+      spawnGame(gameId);
+    }
+  })();
+}
+
+function spawnGame(gameId) {
   const gameStartTime = Date.now();
 
   const newGameProcess = spawn(
@@ -244,6 +262,7 @@ function launchGame(gameId) {
     onGameClosedDispatched = true;
 
     setRunningGameProcess(null);
+    setGameContext(null).catch(() => {});
 
     if (mainWindow) {
       mainWindow.webContents.send("game-closed");

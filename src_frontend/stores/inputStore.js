@@ -14,6 +14,8 @@ const KEYBOARD_ACTION_MAP = {
   ArrowLeft: "LEFT",
   ArrowRight: "RIGHT",
   a: "A",
+  Enter: "A",
+  Escape: "B",
   b: "B",
   x: "X",
   y: "Y",
